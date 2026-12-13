@@ -1,334 +1,189 @@
 # Modelo de datos — GanadoCuenta
 
-> Diseño detallado de la base SQLite: campos, validaciones, consultas y migraciones. Complementa la sección 6 de [SPEC.md](SPEC.md).
+Base SQLite local (expo-sqlite). La parte 1 describe **las tablas que ya existen en el código**; la parte 2, los **cambios propuestos** para la propuesta.
 
-## 1. Convenciones
+## Convenciones
+- Claves `id INTEGER PRIMARY KEY AUTOINCREMENT`; referencias `<entidad>_id`.
+- Fechas como texto ISO 8601. Importes como `REAL`, redondeados a 2 decimales al calcular.
+- Las migraciones van en `src/db/schema.ts`: se agrega una al final y **nunca se edita una publicada**.
+- Activar `PRAGMA foreign_keys = ON` y usar transacciones cuando se escriben varias tablas.
+- Consultas siempre con parámetros, sin concatenar texto del usuario.
 
-- Base local `SQLite` con `expo-sqlite`; versión del esquema en `PRAGMA user_version`.
-- Claves primarias `INTEGER AUTOINCREMENT` llamadas `id`.
-- Fechas como texto ISO `AAAA-MM-DD` (y `AAAA-MM-DDTHH:MM` cuando hay hora). Nunca se guardan textos como «hoy».
-- Montos como `REAL` en bolivianos; se redondean a 2 decimales al guardar y se formatean al mostrar.
-- Booleanos como `INTEGER` 0/1.
-- Los textos se guardan sin espacios sobrantes (`trim()`).
-- Todas las consultas usan parámetros (`?`), nunca concatenan texto del usuario.
-- Las claves foráneas se activan con `PRAGMA foreign_keys = ON` al abrir la base.
+## 1. Tablas actuales
 
-## 2. Relaciones
+### `animales`
 
-| Campo | Apunta a | Comportamiento |
+| Campo | Tipo | Descripción |
 |---|---|---|
-| `pesajes.animal_id` | `animales` | Al borrar el padre se borran los hijos |
-| `sanidad.animal_id` | `animales` | Al borrar el padre se borran los hijos |
-| `eventos.animal_id` | `animales` | Al borrar el padre se borran los hijos |
-| `ventas.animal_id` | `animales` | Al borrar el padre se borran los hijos |
+| id | INTEGER | Clave primaria |
+| arete | TEXT | Texto |
+| especie | TEXT | Texto |
+| sexo | TEXT | Texto |
+| raza | TEXT | Texto |
+| nacimiento | TEXT | Fecha en formato ISO 8601 |
+| estado | TEXT | Texto |
 
-```
-animales  ──<  pesajes, sanidad, eventos, ventas
-pesajes
-sanidad
-eventos
-ventas
-```
+### `pesajes`
 
-## 3. Detalle por tabla
-
-### 3.1 `animales`
-
-Cada animal con su arete, especie, sexo y raza.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `arete` | TEXT → `string` | Texto | Obligatorio; Texto de 1 a 80 caracteres sin espacios sobrantes; Único en la tabla | «Escribí arete» |
-| `especie` | TEXT → `string` | Selector / fichas | Obligatorio; Uno de: `bovino`, `ovino`, `porcino`, `caprino`, `otro`; Valor inicial `bovino` | «Elegí una opción» |
-| `sexo` | TEXT → `string` | Selector / fichas | Obligatorio; Uno de: `macho`, `hembra`, `sin_definir` | «Elegí una opción» |
-| `raza` | TEXT → `string \| null` | Texto | Opcional; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí raza» |
-| `nacimiento` | TEXT → `string \| null` | Fecha | Opcional; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-| `estado` | TEXT → `string` | Selector / fichas | Obligatorio; Uno de: `activo`, `vendido`, `baja`; Valor inicial `activo` | «Elegí una opción» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_animales_estado ON animales(estado);
-```
-
-**Consultas base** (en `src/db/animales.ts`):
-
-```ts
-listar(): Promise<Animal[]>            // SELECT * FROM animales ORDER BY id DESC
-obtener(id: number): Promise<Animal | null>   // SELECT * FROM animales WHERE id = ?
-crear(datos: NuevoAnimal): Promise<number>   // INSERT INTO animales (arete, especie, sexo, raza, nacimiento, estado) VALUES (?, ?, ?, ?, ?, ?)
-actualizar(id: number, datos: NuevoAnimal): Promise<void>   // UPDATE animales SET arete = ?, especie = ?, sexo = ?, raza = ?, nacimiento = ?, estado = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM animales WHERE id = ?
-```
-
-### 3.2 `pesajes`
-
-Pesos registrados en el tiempo.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `animal_id` | INTEGER → `number` | Selector de animales | Obligatorio; Debe existir en `animales` | «Elegí un registro» |
-| `fecha` | TEXT → `string` | Fecha | Obligatorio; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-| `peso_kg` | REAL → `number` | Numérico decimal | Obligatorio; Mayor o igual a 0; Hasta 2 decimales | «Ingresá un número válido» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_pesajes_animal_id ON pesajes(animal_id);
-CREATE INDEX IF NOT EXISTS idx_pesajes_fecha ON pesajes(fecha);
-```
-
-**Consultas base** (en `src/db/pesajes.ts`):
-
-```ts
-listar(): Promise<Pesaje[]>            // SELECT * FROM pesajes ORDER BY id DESC
-obtener(id: number): Promise<Pesaje | null>   // SELECT * FROM pesajes WHERE id = ?
-crear(datos: NuevoPesaje): Promise<number>   // INSERT INTO pesajes (animal_id, fecha, peso_kg) VALUES (?, ?, ?)
-actualizar(id: number, datos: NuevoPesaje): Promise<void>   // UPDATE pesajes SET animal_id = ?, fecha = ?, peso_kg = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM pesajes WHERE id = ?
-listarPorAnimal(animal_id: number): Promise<Pesaje[]>   // WHERE animal_id = ?
-```
-
-### 3.3 `sanidad`
-
-Vacunas y desparasitaciones con próxima fecha.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `animal_id` | INTEGER → `number` | Selector de animales | Obligatorio; Debe existir en `animales` | «Elegí un registro» |
-| `tipo` | TEXT → `string` | Selector / fichas | Obligatorio; Uno de: `vacuna`, `desparasitacion`, `tratamiento` | «Elegí una opción» |
-| `producto` | TEXT → `string \| null` | Texto | Opcional; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí producto» |
-| `fecha` | TEXT → `string` | Fecha | Obligatorio; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-| `proxima` | TEXT → `string \| null` | Fecha | Opcional; Fecha real en formato AAAA-MM-DD; No anterior a la fecha de inicio/aplicación si ambas existen | «Fecha no válida» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_sanidad_animal_id ON sanidad(animal_id);
-CREATE INDEX IF NOT EXISTS idx_sanidad_fecha ON sanidad(fecha);
-CREATE INDEX IF NOT EXISTS idx_sanidad_proxima ON sanidad(proxima);
-```
-
-**Consultas base** (en `src/db/sanidad.ts`):
-
-```ts
-listar(): Promise<Sanidad[]>            // SELECT * FROM sanidad ORDER BY id DESC
-obtener(id: number): Promise<Sanidad | null>   // SELECT * FROM sanidad WHERE id = ?
-crear(datos: NuevoSanidad): Promise<number>   // INSERT INTO sanidad (animal_id, tipo, producto, fecha, proxima) VALUES (?, ?, ?, ?, ?)
-actualizar(id: number, datos: NuevoSanidad): Promise<void>   // UPDATE sanidad SET animal_id = ?, tipo = ?, producto = ?, fecha = ?, proxima = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM sanidad WHERE id = ?
-listarPorAnimal(animal_id: number): Promise<Sanidad[]>   // WHERE animal_id = ?
-```
-
-### 3.4 `eventos`
-
-Partos, traslados y bajas.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `animal_id` | INTEGER → `number` | Selector de animales | Obligatorio; Debe existir en `animales` | «Elegí un registro» |
-| `tipo` | TEXT → `string` | Selector / fichas | Obligatorio; Uno de: `parto`, `traslado`, `baja` | «Elegí una opción» |
-| `fecha` | TEXT → `string` | Fecha | Obligatorio; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-| `nota` | TEXT → `string \| null` | Texto largo | Opcional; Hasta 280 caracteres | «Máximo 280 caracteres» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_eventos_animal_id ON eventos(animal_id);
-CREATE INDEX IF NOT EXISTS idx_eventos_fecha ON eventos(fecha);
-```
-
-**Consultas base** (en `src/db/eventos.ts`):
-
-```ts
-listar(): Promise<Evento[]>            // SELECT * FROM eventos ORDER BY id DESC
-obtener(id: number): Promise<Evento | null>   // SELECT * FROM eventos WHERE id = ?
-crear(datos: NuevoEvento): Promise<number>   // INSERT INTO eventos (animal_id, tipo, fecha, nota) VALUES (?, ?, ?, ?)
-actualizar(id: number, datos: NuevoEvento): Promise<void>   // UPDATE eventos SET animal_id = ?, tipo = ?, fecha = ?, nota = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM eventos WHERE id = ?
-listarPorAnimal(animal_id: number): Promise<Evento[]>   // WHERE animal_id = ?
-```
-
-### 3.5 `ventas`
-
-Ventas con comprador y monto.
-
-| Campo | Tipo SQL → TS | Control en formulario | Validación | Mensaje de error |
-|---|---|---|---|---|
-| `id` | INTEGER | Automático | Clave primaria | — |
-| `animal_id` | INTEGER → `number` | Selector de animales | Obligatorio; Debe existir en `animales` | «Elegí un registro» |
-| `fecha` | TEXT → `string` | Fecha | Obligatorio; Fecha real en formato AAAA-MM-DD | «Fecha no válida» |
-| `comprador` | TEXT → `string \| null` | Texto | Opcional; Texto de 1 a 80 caracteres sin espacios sobrantes | «Escribí comprador» |
-| `monto` | REAL → `number` | Numérico decimal | Obligatorio; Mayor a 0; Hasta 2 decimales | «Ingresá un monto mayor a 0» |
-
-**Índices recomendados** (agregarlos en la migración si aún no existen):
-
-```sql
-CREATE INDEX IF NOT EXISTS idx_ventas_animal_id ON ventas(animal_id);
-CREATE INDEX IF NOT EXISTS idx_ventas_fecha ON ventas(fecha);
-```
-
-**Consultas base** (en `src/db/ventas.ts`):
-
-```ts
-listar(): Promise<Venta[]>            // SELECT * FROM ventas ORDER BY id DESC
-obtener(id: number): Promise<Venta | null>   // SELECT * FROM ventas WHERE id = ?
-crear(datos: NuevoVenta): Promise<number>   // INSERT INTO ventas (animal_id, fecha, comprador, monto) VALUES (?, ?, ?, ?)
-actualizar(id: number, datos: NuevoVenta): Promise<void>   // UPDATE ventas SET animal_id = ?, fecha = ?, comprador = ?, monto = ? WHERE id = ?
-eliminar(id: number): Promise<void>      // DELETE FROM ventas WHERE id = ?
-listarPorAnimal(animal_id: number): Promise<Venta[]>   // WHERE animal_id = ?
-```
-
-## 4. Tipos TypeScript
-
-Copiar a `src/db/tipos.ts`:
-
-```ts
-export interface Animal {
-  id: number;
-  arete: string;
-  especie: string;
-  sexo: string;
-  raza: string | null;
-  nacimiento: string | null;
-  estado: string;
-}
-export type NuevoAnimal = Omit<Animal, 'id'>;
-
-export interface Pesaje {
-  id: number;
-  animal_id: number;
-  fecha: string;
-  peso_kg: number;
-}
-export type NuevoPesaje = Omit<Pesaje, 'id'>;
-
-export interface Sanidad {
-  id: number;
-  animal_id: number;
-  tipo: string;
-  producto: string | null;
-  fecha: string;
-  proxima: string | null;
-}
-export type NuevoSanidad = Omit<Sanidad, 'id'>;
-
-export interface Evento {
-  id: number;
-  animal_id: number;
-  tipo: string;
-  fecha: string;
-  nota: string | null;
-}
-export type NuevoEvento = Omit<Evento, 'id'>;
-
-export interface Venta {
-  id: number;
-  animal_id: number;
-  fecha: string;
-  comprador: string | null;
-  monto: number;
-}
-export type NuevoVenta = Omit<Venta, 'id'>;
-
-```
-
-## 5. Valores permitidos (enumeraciones)
-
-SQLite no tiene tipo enumerado: se valida en la capa de datos y se muestra con la etiqueta de la tabla.
-
-**`animales.especie`**
-
-| Valor guardado | Etiqueta en pantalla |
-|---|---|
-| `bovino` | Bovino |
-| `ovino` | Ovino |
-| `porcino` | Porcino |
-| `caprino` | Caprino |
-| `otro` | Otro |
-
-**`animales.sexo`**
-
-| Valor guardado | Etiqueta en pantalla |
-|---|---|
-| `macho` | Macho |
-| `hembra` | Hembra |
-| `sin_definir` | Sin definir |
-
-**`animales.estado`**
-
-| Valor guardado | Etiqueta en pantalla |
-|---|---|
-| `activo` | Activo |
-| `vendido` | Vendido |
-| `baja` | Baja |
-
-**`sanidad.tipo`**
-
-| Valor guardado | Etiqueta en pantalla |
-|---|---|
-| `vacuna` | Vacuna |
-| `desparasitacion` | Desparasitacion |
-| `tratamiento` | Tratamiento |
-
-**`eventos.tipo`**
-
-| Valor guardado | Etiqueta en pantalla |
-|---|---|
-| `parto` | Parto |
-| `traslado` | Traslado |
-| `baja` | Baja |
-
-```ts
-export const ANIMALES_ESPECIE = ['bovino', 'ovino', 'porcino', 'caprino', 'otro'] as const;
-export const ANIMALES_SEXO = ['macho', 'hembra', 'sin_definir'] as const;
-export const ANIMALES_ESTADO = ['activo', 'vendido', 'baja'] as const;
-export const SANIDAD_TIPO = ['vacuna', 'desparasitacion', 'tratamiento'] as const;
-export const EVENTOS_TIPO = ['parto', 'traslado', 'baja'] as const;
-```
-
-## 6. Migraciones
-
-Migración 1 = esquema inicial (ya en `src/db/schema.ts`). Cada cambio posterior es una migración nueva al final de la lista; nunca se edita una ya publicada.
-
-| Versión | Fase | Motivo |
+| Campo | Tipo | Descripción |
 |---|---|---|
-| 2 | 4 | Vincular la cría con su madre al registrar un parto. |
-| 3 | 5 | Días de anticipación de las alertas sanitarias. |
+| id | INTEGER | Clave primaria |
+| animal_id | INTEGER | Referencia a la tabla relacionada |
+| fecha | TEXT | Fecha en formato ISO 8601 |
+| peso_kg | TEXT | Texto |
 
-**Migración 2** (fase 4)
+### `sanidad`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| animal_id | INTEGER | Referencia a la tabla relacionada |
+| tipo | TEXT | Texto |
+| producto | TEXT | Texto |
+| fecha | TEXT | Fecha en formato ISO 8601 |
+| proxima | TEXT | Fecha en formato ISO 8601 |
+
+### `eventos`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| animal_id | INTEGER | Referencia a la tabla relacionada |
+| tipo | TEXT | Texto |
+| fecha | TEXT | Fecha en formato ISO 8601 |
+| nota | TEXT | Texto |
+
+### `ventas`
+
+| Campo | Tipo | Descripción |
+|---|---|---|
+| id | INTEGER | Clave primaria |
+| animal_id | INTEGER | Referencia a la tabla relacionada |
+| fecha | TEXT | Fecha en formato ISO 8601 |
+| comprador | TEXT | Texto |
+| monto | REAL | Importe en Bs, mayor o igual a 0 |
+
+## 2. Cambios propuestos
+
+El SQL es una guía. Antes de aplicarlo, comparalo con las tablas actuales: si un concepto ya existe con otro nombre, reutilizalo en lugar de duplicarlo, y definí las referencias y valores por defecto.
+
+### HU-01 Ficha por animal y lote
+
+Tabla nueva `lotes`:
 
 ```sql
-ALTER TABLE animales ADD COLUMN madre_id INTEGER REFERENCES animales(id);
+CREATE TABLE lotes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  nombre TEXT
+);
 ```
 
-**Migración 3** (fase 5)
+- `nombre`: texto.
+
+Columnas nuevas en `animales`:
 
 ```sql
-CREATE TABLE ajustes (clave TEXT PRIMARY KEY, valor TEXT NOT NULL);
+ALTER TABLE animales ADD COLUMN lote_id INTEGER;
 ```
 
-## 7. Esquema inicial completo
+- `lote_id`: referencia a la tabla relacionada.
+
+Regla a respetar: Un arete repetido se rechaza.
+
+### HU-02 Sanidad y pesajes
+
+La tabla `sanidad` ya tiene los campos necesarios (animal_id, producto, fecha, proxima).
+
+Columnas nuevas en `pesajes`:
 
 ```sql
-CREATE TABLE animales (id INTEGER PRIMARY KEY AUTOINCREMENT, arete TEXT NOT NULL UNIQUE, especie TEXT NOT NULL DEFAULT 'bovino', sexo TEXT NOT NULL, raza TEXT, nacimiento TEXT, estado TEXT NOT NULL DEFAULT 'activo');
-CREATE TABLE pesajes (id INTEGER PRIMARY KEY AUTOINCREMENT, animal_id INTEGER NOT NULL REFERENCES animales(id) ON DELETE CASCADE, fecha TEXT NOT NULL, peso_kg REAL NOT NULL);
-CREATE TABLE sanidad (id INTEGER PRIMARY KEY AUTOINCREMENT, animal_id INTEGER NOT NULL REFERENCES animales(id) ON DELETE CASCADE, tipo TEXT NOT NULL, producto TEXT, fecha TEXT NOT NULL, proxima TEXT);
-CREATE TABLE eventos (id INTEGER PRIMARY KEY AUTOINCREMENT, animal_id INTEGER NOT NULL REFERENCES animales(id) ON DELETE CASCADE, tipo TEXT NOT NULL, fecha TEXT NOT NULL, nota TEXT);
-CREATE TABLE ventas (id INTEGER PRIMARY KEY AUTOINCREMENT, animal_id INTEGER NOT NULL REFERENCES animales(id) ON DELETE CASCADE, fecha TEXT NOT NULL, comprador TEXT, monto REAL NOT NULL);
+ALTER TABLE pesajes ADD COLUMN kg REAL;
 ```
 
-## 8. Reglas de integridad que NO delega a la base
+- `kg`: número.
 
-- **RN-01** El arete es único por animal dentro del hato.
-- **RN-02** La ganancia diaria de peso = (último peso − peso anterior) ÷ días entre pesajes.
-- **RN-03** Un animal vendido o dado de baja pasa a estado inactivo y deja de aparecer en el hato activo.
-- **RN-04** Una vacuna o desparasitación se considera por vencer a 10 días de la próxima fecha.
-- **RN-05** Un parto registra la cría como un animal nuevo vinculado a la madre.
-- **RN-06** Una venta cambia el estado del animal a «vendido» y guarda comprador y monto.
+Regla a respetar: Con un solo pesaje no se calcula ganancia.
 
-Estas reglas se implementan en `src/lib/` como funciones puras y se prueban de forma automática (ver [PRUEBAS.md](PRUEBAS.md)).
+### HU-03 Partos
+
+Tabla nueva `reproduccion`:
+
+```sql
+CREATE TABLE reproduccion (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  animal_id INTEGER,
+  servicio TEXT,
+  probable TEXT,
+  parto TEXT
+);
+```
+
+- `animal_id`: referencia a la tabla relacionada.
+- `servicio`: fecha en formato iso 8601.
+- `probable`: fecha en formato iso 8601.
+- `parto`: fecha en formato iso 8601.
+
+Regla a respetar: Solo aplica a hembras.
+
+### HU-04 Costos y ventas
+
+Tabla nueva `costos`:
+
+```sql
+CREATE TABLE costos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  lote_id INTEGER,
+  animal_id INTEGER,
+  monto REAL
+);
+```
+
+- `lote_id`: referencia a la tabla relacionada.
+- `animal_id`: referencia a la tabla relacionada.
+- `monto`: importe en bs, mayor o igual a 0.
+
+La tabla `ventas` ya tiene los campos necesarios (animal_id, monto, fecha).
+
+Regla a respetar: Un animal vendido no se vende otra vez.
+
+### HU-05 Alertas
+
+Tabla nueva `alertas`:
+
+```sql
+CREATE TABLE alertas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  animal_id INTEGER,
+  tipo TEXT,
+  fecha TEXT,
+  aviso_id INTEGER
+);
+```
+
+- `animal_id`: referencia a la tabla relacionada.
+- `tipo`: texto.
+- `fecha`: fecha en formato iso 8601.
+- `aviso_id`: referencia a la tabla relacionada.
+
+Regla a respetar: Dar de baja un animal cancela sus avisos.
+
+### HU-06 Margen por lote
+
+No agrega tablas: se resuelve con una consulta de costos y ventas.
+
+## 3. Integridad y validaciones
+- RP-01: Un arete repetido se rechaza. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-02: Con un solo pesaje no se calcula ganancia. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-03: Solo aplica a hembras. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-04: Un animal vendido no se vende otra vez. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-05: Dar de baja un animal cancela sus avisos. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+- RP-06: El costo del lote se reparte sin contarse dos veces. Validar en `src/lib/` y, si se puede, también con una restricción o transacción en la base.
+
+## 4. Índices recomendados
+- Un índice por cada columna `_id` usada en listados.
+- Un índice por las fechas que se filtran.
+
+## 5. Respaldo y privacidad
+- Exportar todas las tablas a un archivo con fecha y permitir restaurarlo en una instalación limpia.
+- No guardar datos que ninguna pantalla use.
+- Borrar un registro borra también sus fotos y archivos.

@@ -1,326 +1,209 @@
-# Pantallas y flujos — GanadoCuenta
+# Pantallas — GanadoCuenta
 
-> Guía de interfaz para construir cada pantalla: ruta, contenido, estados y bosquejo. Complementa la sección 5 de [SPEC.md](SPEC.md).
+## Mapa de navegación
+```
+app/index.tsx  (Lista principal)
+├── app/nuevo.tsx  (Alta)
+├── app/detalle/[id].tsx  (Detalle)
+├── app/ficha-animal-y-lote.tsx  (HU-01, propuesta)
+├── app/sanidad-y-pesajes.tsx  (HU-02, propuesta)
+├── app/partos.tsx  (HU-03, propuesta)
+├── app/costos-y-ventas.tsx  (HU-04, propuesta)
+├── app/alertas.tsx  (HU-05, propuesta)
+└── app/margen-lote.tsx  (HU-06, propuesta)
+```
+Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como sección del detalle.
 
-## 1. Mapa de rutas
+## Elementos comunes
+- Encabezado con título y botón volver.
+- Botón principal abajo, visible con el teclado cerrado.
+- Estado **cargando**, estado **vacío** con la acción para empezar y estado **error** con «Reintentar».
+- Confirmación antes de borrar o anular.
 
-| Pantalla | Archivo (Expo Router) | Tipo |
-|---|---|---|
-| Inicio | `app/index.tsx` | Inicio |
-| Hato | `app/hato.tsx` | Lista / vista |
-| Ficha de animal | `app/ficha-de-animal.tsx` | Detalle |
-| Formulario de pesaje | `app/formulario-de-pesaje.tsx` | Formulario |
-| Formulario de sanidad | `app/formulario-de-sanidad.tsx` | Formulario |
-| Ventas | `app/ventas.tsx` | Lista / vista |
-| Exportar | `app/exportar.tsx` | Lista / vista |
+## Pantallas ya programadas
 
-**Convenciones de interfaz**
+### Lista principal — `app/index.tsx`
+- **Objetivo:** Ver registros y abrir uno.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-- Una acción principal por pantalla, en un botón grande abajo o en un botón flotante.
-- Los formularios se abren como pantalla completa, validan al enviar y muestran el error junto al campo.
-- Toda lista tiene estado vacío con una frase y un botón que lleva a la acción.
-- Las acciones que borran piden confirmación explícita con el nombre del registro.
-- El botón atrás nunca pierde datos sin avisar: si el formulario tiene cambios, se pregunta antes de salir.
-- Textos en español de Bolivia (voseo opcional, siempre claros); montos como `Bs 1.250,00`.
+### Alta — `app/nuevo.tsx`
+- **Objetivo:** Cargar un registro nuevo con validación.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-## 2. Detalle por pantalla
+### Detalle — `app/detalle/[id].tsx`
+- **Objetivo:** Ver el registro, sus movimientos y el total.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-### 2.1 Inicio
+## Pantallas de la propuesta
 
-- **Archivo:** `app/index.tsx`
-- **Qué muestra:** Cantidad de animales activos, próximos tratamientos y últimas ventas
-- **Acciones:** Registrar pesaje rápido
+### HU-01 Ficha por animal y lote — `app/ficha-animal-y-lote.tsx`
 
-**Bosquejo**
+**Qué muestra:** Lista por lote y ficha.
+
+**Objetivo:** identificar cada animal.
 
 ```
 ┌──────────────────────────────┐
-│ GanadoCuenta                 │
+│ ← Ficha por animal y lote    │
 ├──────────────────────────────┤
-│ [ Resumen y alertas ]        │
-│                              │
-│  ▸ Hato                     │
-│  ▸ Ficha de animal          │
-│  ▸ Ventas                   │
-│  ▸ Exportar                 │
-│                              │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** doy de alta un arete en un lote → queda su ficha con historial.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Cantidad de animales activos, próximos tratamientos y últimas ventas |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un arete repetido se rechaza.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-02 Sanidad y pesajes — `app/sanidad-y-pesajes.tsx`
 
-### 2.2 Hato
+**Qué muestra:** Historial y carga por lote.
 
-- **Archivo:** `app/hato.tsx`
-- **Qué muestra:** Lista con filtros por especie, sexo y estado
-- **Acciones:** Crear animal, buscar por arete
-- **Historias relacionadas:** HU-01, HU-02, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** seguir salud y engorde.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Hato                        │
+│ ← Sanidad y pesajes          │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** registro vacuna o peso → veo historial y ganancia diaria.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Lista con filtros por especie, sexo y estado |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Con un solo pesaje no se calcula ganancia.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-03 Partos — `app/partos.tsx`
 
-### 2.3 Ficha de animal
+**Qué muestra:** Calendario de partos.
 
-- **Archivo:** `app/ficha-de-animal.tsx`
-- **Qué muestra:** Datos, peso actual, ganancia, pestañas Sanidad y Eventos
-- **Acciones:** Pesar, tratar, vender
-- **Historias relacionadas:** HU-01, HU-02, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** anticipar los nacimientos.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Ficha de animal             │
+│ ← Partos                     │
 ├──────────────────────────────┤
-│ arete                        │
-│ Resumen / totales            │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
 ├──────────────────────────────┤
-│ • registro 1                 │
-│ • registro 2                 │
-│ • registro 3                 │
-│                         (+)  │
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** registro el servicio → calcula la fecha probable y luego el parto.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay animales. Tocá «Pesar» para empezar. |
-| Con datos | Datos, peso actual, ganancia, pestañas Sanidad y Eventos |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Solo aplica a hembras.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-04 Costos y ventas — `app/costos-y-ventas.tsx`
 
-### 2.4 Formulario de pesaje
+**Qué muestra:** Movimientos del lote.
 
-- **Archivo:** `app/formulario-de-pesaje.tsx`
-- **Qué muestra:** Peso y fecha
-- **Acciones:** Guardar
-- **Historias relacionadas:** HU-02, HU-03 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Campos del formulario**
-
-| Campo | Control | Obligatorio | Validación |
-|---|---|---|---|
-| animal id | Selector de animales | Sí | Debe existir en `animales` |
-| fecha | Fecha | Sí | Fecha real en formato AAAA-MM-DD |
-| peso kg | Numérico decimal | Sí | Mayor o igual a 0; Hasta 2 decimales |
-
-**Bosquejo**
+**Objetivo:** saber si se gana.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Formulario de pesaje        │
+│ ← Costos y ventas            │
 ├──────────────────────────────┤
-│ animal id                    │
-│ [____________________]       │
-│ fecha                        │
-│ [____________________]       │
-│ peso kg                      │
-│ [____________________]       │
-│                              │
-│ [        Guardar        ]    │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** asigno un costo o venta → se suma al animal o lote.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay pesajes. Tocá «Guardar» para empezar. |
-| Con datos | Peso y fecha |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un animal vendido no se vende otra vez.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-05 Alertas — `app/alertas.tsx`
 
-### 2.5 Formulario de sanidad
+**Qué muestra:** Lista de alertas.
 
-- **Archivo:** `app/formulario-de-sanidad.tsx`
-- **Qué muestra:** Tipo, producto, fecha, próxima fecha
-- **Acciones:** Guardar
-- **Historias relacionadas:** HU-02, HU-03 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Campos del formulario**
-
-| Campo | Control | Obligatorio | Validación |
-|---|---|---|---|
-| animal id | Selector de animales | Sí | Debe existir en `animales` |
-| tipo | Selector / fichas | Sí | Uno de: `vacuna`, `desparasitacion`, `tratamiento` |
-| producto | Texto | No | Texto de 1 a 80 caracteres sin espacios sobrantes |
-| fecha | Fecha | Sí | Fecha real en formato AAAA-MM-DD |
-| proxima | Fecha | No | Fecha real en formato AAAA-MM-DD; No anterior a la fecha de inicio/aplicación si ambas existen |
-
-**Bosquejo**
+**Objetivo:** no olvidar vacunas ni partos.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Formulario de sanidad       │
+│ ← Alertas                    │
 ├──────────────────────────────┤
-│ animal id                    │
-│ [____________________]       │
-│ tipo                         │
-│ [____________________]       │
-│ producto                     │
-│ [____________________]       │
-│ fecha                        │
-│ [____________________]       │
-│ proxima                      │
-│ [____________________]       │
-│                              │
-│ [        Guardar        ]    │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** se acerca una fecha → recibo el aviso.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay sanidad. Tocá «Guardar» para empezar. |
-| Con datos | Tipo, producto, fecha, próxima fecha |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Dar de baja un animal cancela sus avisos.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-06 Margen por lote — `app/margen-lote.tsx`
 
-### 2.6 Ventas
+**Qué muestra:** Resumen y CSV.
 
-- **Archivo:** `app/ventas.tsx`
-- **Qué muestra:** Lista y total por período
-- **Acciones:** Registrar venta
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04, HU-05 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** decidir qué lote repetir.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Ventas                      │
+│ ← Margen por lote            │
 ├──────────────────────────────┤
-│ fecha · animal_id            │
-│ fecha · animal_id            │
-│ fecha · animal_id            │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** abro el lote → margen es ventas menos costos.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay ventas. Tocá «Registrar venta» para empezar. |
-| Con datos | Lista y total por período |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «El costo del lote se reparte sin contarse dos veces.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-### 2.7 Exportar
-
-- **Archivo:** `app/exportar.tsx`
-- **Qué muestra:** Opciones de CSV
-- **Acciones:** Exportar y compartir
-- **Historias relacionadas:** HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
-
-```
-┌──────────────────────────────┐
-│ ←  Exportar                    │
-├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
-└──────────────────────────────┘
-```
-
-**Estados**
-
-| Estado | Qué ve el usuario |
-|---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Opciones de CSV |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
-
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-## 3. Flujos principales
-
-**HU-01 — Registrar animales con arete**
-
-```
-ingreso un arete que ya existe  →  la app rechaza el duplicado y muestra el animal existente
-```
-
-**HU-02 — Registrar pesajes**
-
-```
-abro su ficha  →  veo la ganancia diaria de peso y la curva simple
-```
-
-**HU-03 — Control sanitario**
-
-```
-la registro  →  queda en el historial y en la lista de próximos
-```
-
-**HU-04 — Registrar eventos**
-
-```
-registro un parto con cría hembra  →  se crea la cría vinculada a la madre y el evento queda en el historial
-```
-
-**HU-05 — Registrar ventas**
-
-```
-registro su venta por 3.500 Bs  →  pasa a «vendido» y suma al total de ventas del período
-```
-
-**HU-06 — Alertas y exportación**
-
-```
-llega la fecha del aviso  →  recibo una notificación local con arete y tratamiento
-```
