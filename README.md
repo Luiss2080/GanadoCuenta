@@ -12,6 +12,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Costo y ganancia por animal o lote, con alertas sanitarias y de partos.
+
+**Para:** Ganaderos · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - Animales identificados por arete, con especie, sexo y raza.
