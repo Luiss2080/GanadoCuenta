@@ -11,3 +11,5 @@ export type { OpcionSelector } from './Selector';
 export { FilaAlerta } from './FilaAlerta';
 export { FilaPotrero, tonoCarga } from './FilaPotrero';
 export { ElegirAnimales } from './ElegirAnimales';
+export { HojaAlerta } from './HojaAlerta';
+export { ContadorCategoria } from './Contador';
