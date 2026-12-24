@@ -4,22 +4,40 @@
     "slug": "ganadocuenta",
     "scheme": "ganadocuenta",
     "version": "0.1.0",
-    "orientation": "portrait",
+    "orientation": "default",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/marca/app-icon.png",
+    "splash": {
+      "image": "./assets/images/marca/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#1F3A0B"
+    },
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.ganadocuenta"
     },
     "android": {
-      "package": "com.luiss2080.ganadocuenta"
+      "package": "com.luiss2080.ganadocuenta",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#3F6212"
+      }
     },
     "plugins": [
       "expo-router",
-      "expo-notifications"
+      ["expo-notifications", { "color": "#65A30D" }],
+      "expo-sqlite",
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "GanadoCuenta",
+      "themeColor": "#1F3A0B",
+      "backgroundColor": "#F6F9EF"
     }
   }
 }
