@@ -14,7 +14,7 @@
 <img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
 </p>
 
-[💡 Propuesta](#-propuesta) · [🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
+[💡 Propuesta](#-propuesta) · [📱 Capturas](#-capturas) · [🚀 Características](#-características) · [📝 Cómo se usa](#-cómo-se-usa) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
 
 </div>
 
@@ -24,21 +24,67 @@
 
 Costo y ganancia por animal o lote, con alertas sanitarias y de partos.
 
-**Para:** Ganaderos · **Estado:** en desarrollo (base programada, sin probar en teléfono)
+**Para:** Ganaderos · **Estado:** en desarrollo (base programada y ejecutada en versión web, sin probar en teléfono)
+
+## 📱 Capturas
+
+| Inicio | Formulario | Detalle |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/inicio.png" width="240" alt="Lista de registros de GanadoCuenta"/> | <img src="docs/screenshots/nuevo.png" width="240" alt="Formulario para registrar animal"/> | <img src="docs/screenshots/detalle.png" width="240" alt="Detalle de un registro de GanadoCuenta"/> |
+
+Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con datos de ejemplo. En Android o iOS puede verse con pequeñas diferencias.
 
 ## 🚀 Características
 
 ### Ya programado
 - Lista y alta, pantalla de detalle y formularios: animales con pesajes, sanidad y último peso.
+- Sanidad y pesajes por animal.
 - Base de datos local SQLite y validaciones con pruebas.
 
 ### Planificado
-- [ ] Ficha por animal y lote
-- [ ] Sanidad y pesajes
+- [ ] Editar y borrar registros
+- [ ] Manejo por lote (la ficha por animal ya existe)
 - [ ] Partos
 - [ ] Costos y ventas
 - [ ] Alertas
 - [ ] Margen por lote
+
+## 📝 Cómo se usa
+
+1. En **Inicio**, toca **Registrar animal** y completa el formulario.
+2. Toca un registro de la lista para volver a abrirlo; al guardar uno nuevo se abre solo.
+3. En el detalle se ve **último peso (kg)** y se agregan: pesajes, sanidad.
+
+### Datos que registra
+
+**Animal**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Arete | Texto | Sí |
+| Sexo (M o H) | Texto | Sí |
+| Raza | Texto | No |
+
+**Pesajes**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Fecha (AAAA-MM-DD) | Fecha | Usa la de hoy si se deja vacío |
+| Peso (kg) | Número mayor que cero | Sí |
+
+**Sanidad**
+
+| Campo | Tipo | Obligatorio |
+|---|---|---|
+| Tipo (vacuna, desparasitación) | Texto | Sí |
+| Producto | Texto | No |
+| Próxima fecha (AAAA-MM-DD) | Fecha | No |
+
+### Reglas que aplica la app
+
+- El «último peso» sale del pesaje con la fecha más reciente.
+- Cada registro de sanidad puede guardar la próxima fecha, pero la app todavía no avisa.
+- Los datos se guardan solo en el dispositivo: no hay cuentas, servidor ni copia de seguridad.
 
 ## 🧰 Stack
 
