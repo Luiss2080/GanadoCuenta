@@ -120,11 +120,11 @@ export default function Login() {
               <EscalaTexto.Provider value={1}>
                 <View className={`flex-row items-center ${compacto ? 'gap-[8px]' : 'gap-[10px]'}`}>
                   <Image source={marca.icono} style={[estilos.logo, compacto && estilos.logoCompacto]} />
-                  <Text className={`${compacto ? 'text-[20px]' : 'text-[25px]'} font-black text-profundo dark:text-noche-marca -tracking-[0.5px]`}>
-                    Ganado<Text style={{ color: colores.primario }}>Cuenta</Text>
+                  <Text className={`${compacto ? 'text-[20px]' : 'text-[25px]'} font-black text-white -tracking-[0.5px]`}>
+                    Ganado<Text style={{ color: colores.claro }}>Cuenta</Text>
                   </Text>
                 </View>
-                <Text className={`mt-[6px] ${compacto ? 'text-[13px] leading-[17px]' : 'text-[14px] leading-[19px]'} font-bold text-tinta dark:text-noche-tinta`}>Tu ganado contado y al día, aunque no haya señal</Text>
+                <Text className={`mt-[6px] ${compacto ? 'text-[13px] leading-[17px]' : 'text-[14px] leading-[19px]'} font-bold text-marca-claro`}>Tu ganado contado y al día, aunque no haya señal</Text>
               </EscalaTexto.Provider>
             </View>
           </View>
