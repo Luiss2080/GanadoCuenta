@@ -188,3 +188,16 @@ sanidad/tratamiento: maletín veterinario abierto con vendas y un frasco liso.
 | ilustraciones/onboarding-1.png, onboarding-2.png, onboarding-3.png | pendiente |
 | vacios/* (14) | pendiente |
 | categorias/* (5) y sanidad/* (3) | pendiente |
+
+## 10. Estado del inventario
+
+Codex alcanzó su límite de uso (se renueva el 26/12/2026), así que **todas las imágenes de `assets/images/` son provisionales**: ilustraciones planas generadas con Pillow con la misma paleta, rutas y medidas finales, sin texto ni marcas. Para reemplazarlas basta con correr el prompt de este documento: las pantallas leen todo desde `src/ui/imagenes.ts` y no hay que tocar código.
+
+| Grupo | Archivos | Estado |
+| --- | --- | --- |
+| Marca | app-icon, adaptive-icon, splash, favicon | Provisional |
+| Cabeceras | cabecera-login, pie-login, cabecera-inicio | Provisional |
+| Bienvenida | onboarding-1 a 3 | Provisional |
+| Vacíos | 14 ilustraciones | Provisional |
+| Categorías | vaca, vaquillona, ternero, toro, novillo | Provisional |
+| Sanidad | vacuna, antiparasitario, tratamiento | Provisional |
