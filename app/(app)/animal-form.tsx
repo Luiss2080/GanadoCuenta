@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 import { CampoFecha, Restringido, Selector } from '../../src/components/campo';
 import { Aparece, BotonDegradado, Campo, Chips, EncabezadoApp, FilaCampos, Hoja, Pantalla, TituloSeccion, useDialogos } from '../../src/components/ui';
@@ -49,9 +49,8 @@ function Formulario() {
 
   // Al editar se rellena una sola vez con lo guardado.
   const [cargado, setCargado] = useState(false);
-  useEffect(() => {
-    const a = datos?.animal;
-    if (!a || cargado) return;
+  const a = datos?.animal;
+  if (a && !cargado) {
     setF({ arete: a.arete, nombre: a.nombre ?? '', sexo: a.sexo, raza: a.raza ?? '', color: a.color ?? '', nacimiento: a.nacimiento ?? '', notas: a.notas ?? '' });
     setTipo(a.ident_tipo);
     setCastrado(!!a.castrado);
@@ -60,7 +59,7 @@ function Formulario() {
     setPotrero(a.potrero_id);
     setMadre(a.madre_id);
     setCargado(true);
-  }, [datos, cargado]);
+  }
 
   const cambiar = (k: keyof FormAnimal) => (v: string) => {
     setF((x) => ({ ...x, [k]: v }));

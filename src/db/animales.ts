@@ -23,9 +23,18 @@ export async function listarAnimales(db: SQLiteDatabase, f: FiltroAnimales = {},
   const donde: string[] = [];
   const args: (string | number)[] = [];
   const estado = f.estado ?? 'activo';
-  if (estado !== 'todos') (donde.push('a.estado = ?'), args.push(estado));
-  if (f.loteId) (donde.push('a.lote_id = ?'), args.push(f.loteId));
-  if (f.potreroId) (donde.push('a.potrero_id = ?'), args.push(f.potreroId));
+  if (estado !== 'todos') {
+    donde.push('a.estado = ?');
+    args.push(estado);
+  }
+  if (f.loteId) {
+    donde.push('a.lote_id = ?');
+    args.push(f.loteId);
+  }
+  if (f.potreroId) {
+    donde.push('a.potrero_id = ?');
+    args.push(f.potreroId);
+  }
   const t = f.texto?.trim();
   if (t) {
     donde.push("(a.arete LIKE ? ESCAPE '\\' OR a.nombre LIKE ? ESCAPE '\\' OR a.raza LIKE ? ESCAPE '\\')");

@@ -1,6 +1,6 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { RefreshControl, View } from 'react-native';
 
 import { FilaAnimal, Miniatura } from '../../../src/components/campo';
@@ -36,9 +36,12 @@ export default function Animales() {
   const [categoria, setCategoria] = useState<Categoria | null>((params.categoria as Categoria) ?? null);
   const [orden, setOrden] = useState<Orden>('arete');
   const [refrescando, setRefrescando] = useState(false);
-  useEffect(() => {
+  // Si llega otra categoría por parámetro (desde Inicio), se aplica en el render.
+  const [paramVisto, setParamVisto] = useState(params.categoria);
+  if (params.categoria !== paramVisto) {
+    setParamVisto(params.categoria);
     if (params.categoria) setCategoria(params.categoria as Categoria);
-  }, [params.categoria]);
+  }
 
   const { datos, error, recargar } = useDatos(async () => {
     const [todos, fav] = await Promise.all([listarAnimales(db, { estado: 'todos' }), idsFavoritos(db, cuenta)]);

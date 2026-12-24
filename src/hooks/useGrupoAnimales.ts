@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { listarAnimales } from '../db/animales';
 import { listarLotes, listarPotreros } from '../db/lotes';
@@ -19,16 +19,14 @@ export function useGrupoAnimales(filtro?: (a: Animal) => boolean) {
   const { datos, error, recargar } = useDatos(async () => {
     const [animales, lotes, potreros] = await Promise.all([listarAnimales(db), listarLotes(db), listarPotreros(db)]);
     return { animales: filtro ? animales.filter(filtro) : animales, lotes: lotes.filter((l) => !l.cerrado), potreros };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [db]);
 
   // Al elegir un lote por parámetro se marcan todos sus animales.
   const [inicial, setInicial] = useState(!!params.lote);
-  useEffect(() => {
-    if (!inicial || !datos) return;
-    setElegidos(new Set(datos.animales.filter((a) => a.lote_id === lote).map((a) => a.id)));
+  if (inicial && datos) {
     setInicial(false);
-  }, [inicial, datos, lote]);
+    setElegidos(new Set(datos.animales.filter((a) => a.lote_id === lote).map((a) => a.id)));
+  }
 
   const visibles = useMemo(() => (datos?.animales ?? []).filter((a) => lote === null || a.lote_id === lote), [datos, lote]);
   const lista = useMemo(() => (datos?.animales ?? []).filter((a) => elegidos.has(a.id)), [datos, elegidos]);

@@ -45,7 +45,7 @@ export function PestanasAnimal({ d, verDinero, onBorrarPesaje, onBorrarSanidad }
       {p === 'pesajes'
         ? lista(
             d.pesajes.map((x) => (
-              <OpcionHoja icono="scale" texto={formatearPeso(x.peso_kg)} detalle={[fechaCorta(x.fecha), x.nota].filter(Boolean).join(' · ')} onPress={onBorrarPesaje ? () => onBorrarPesaje(x.id) : undefined} />
+              <OpcionHoja key={x.id} icono="scale" texto={formatearPeso(x.peso_kg)} detalle={[fechaCorta(x.fecha), x.nota].filter(Boolean).join(' · ')} onPress={onBorrarPesaje ? () => onBorrarPesaje(x.id) : undefined} />
             )),
             'Todavía no tiene pesajes.',
           )
@@ -54,6 +54,7 @@ export function PestanasAnimal({ d, verDinero, onBorrarPesaje, onBorrarSanidad }
         ? lista(
             d.sanidad.map((x) => (
               <OpcionHoja
+                key={x.id}
                 icono="shield-checkmark"
                 variante={x.proxima && x.proxima < hoy ? 'peligro' : 'marca'}
                 texto={`${textoSanidad(x.tipo)}: ${x.producto ?? ''}`}
@@ -69,6 +70,7 @@ export function PestanasAnimal({ d, verDinero, onBorrarPesaje, onBorrarSanidad }
           {lista(
             d.servicios.map((s) => (
               <OpcionHoja
+                key={s.id}
                 icono="heart"
                 variante={s.resultado === 'pendiente' ? (s.probable < hoy ? 'peligro' : 'acento') : s.resultado === 'parida' ? 'exito' : 'oscuro'}
                 texto={RESULTADO[s.resultado]}
@@ -86,7 +88,7 @@ export function PestanasAnimal({ d, verDinero, onBorrarPesaje, onBorrarSanidad }
       {p === 'historial'
         ? lista(
             [...d.historial].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 30).map((e) => (
-              <OpcionHoja icono="time" variante="oscuro" texto={e.titulo} detalle={[fechaCorta(e.fecha), e.detalle].filter(Boolean).join(' · ')} />
+              <OpcionHoja key={e.id} icono="time" variante="oscuro" texto={e.titulo} detalle={[fechaCorta(e.fecha), e.detalle].filter(Boolean).join(' · ')} />
             )),
             'Sin movimientos todavía.',
           )
@@ -95,7 +97,7 @@ export function PestanasAnimal({ d, verDinero, onBorrarPesaje, onBorrarSanidad }
         <>
           {d.venta ? <OpcionHoja icono="cash" variante="exito" texto={`Venta: ${formatearMonto(d.venta.monto)}`} detalle={[fechaCorta(d.venta.fecha), d.venta.comprador, d.venta.peso_kg ? formatearPeso(d.venta.peso_kg) : null].filter(Boolean).join(' · ')} /> : null}
           {lista(
-            d.costos.map((c) => <OpcionHoja icono="receipt" variante="acento" texto={formatearMonto(c.monto)} detalle={[fechaCorta(c.fecha), textoCostoCategoria(c.categoria), c.concepto].filter(Boolean).join(' · ')} />),
+            d.costos.map((c) => <OpcionHoja key={c.id} icono="receipt" variante="acento" texto={formatearMonto(c.monto)} detalle={[fechaCorta(c.fecha), textoCostoCategoria(c.categoria), c.concepto].filter(Boolean).join(' · ')} />),
             'Sin costos propios. Los costos del lote se reparten en el margen del lote.',
           )}
         </>
