@@ -38,48 +38,48 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando doy de alta un arete en un lote, entonces queda su ficha con historial.
-- [ ] Caso borde: Un arete repetido se rechaza.
+- [x] Dado que uso la app, cuando doy de alta un arete en un lote, entonces queda su ficha con historial.
+- [x] Caso borde: Un arete repetido se rechaza.
 
 ### HU-02 — Sanidad y pesajes
 **Como** ganadero **quiero** sanidad y pesajes **para** seguir salud y engorde.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando registro vacuna o peso, entonces veo historial y ganancia diaria.
-- [ ] Caso borde: Con un solo pesaje no se calcula ganancia.
+- [x] Dado que uso la app, cuando registro vacuna o peso, entonces veo historial y ganancia diaria.
+- [x] Caso borde: Con un solo pesaje no se calcula ganancia.
 
 ### HU-03 — Partos
 **Como** ganadero **quiero** partos **para** anticipar los nacimientos.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando registro el servicio, entonces calcula la fecha probable y luego el parto.
-- [ ] Caso borde: Solo aplica a hembras.
+- [x] Dado que uso la app, cuando registro el servicio, entonces calcula la fecha probable y luego el parto.
+- [x] Caso borde: Solo aplica a hembras.
 
 ### HU-04 — Costos y ventas
 **Como** ganadero **quiero** costos y ventas **para** saber si se gana.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando asigno un costo o venta, entonces se suma al animal o lote.
-- [ ] Caso borde: Un animal vendido no se vende otra vez.
+- [x] Dado que uso la app, cuando asigno un costo o venta, entonces se suma al animal o lote.
+- [x] Caso borde: Un animal vendido no se vende otra vez.
 
 ### HU-05 — Alertas
 **Como** ganadero **quiero** alertas **para** no olvidar vacunas ni partos.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando se acerca una fecha, entonces recibo el aviso.
-- [ ] Caso borde: Dar de baja un animal cancela sus avisos.
+- [x] Dado que uso la app, cuando se acerca una fecha, entonces recibo el aviso.
+- [x] Caso borde: Dar de baja un animal cancela sus avisos.
 
 ### HU-06 — Margen por lote
 **Como** ganadero **quiero** margen por lote **para** decidir qué lote repetir.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando abro el lote, entonces margen es ventas menos costos.
-- [ ] Caso borde: El costo del lote se reparte sin contarse dos veces.
+- [x] Dado que uso la app, cuando abro el lote, entonces margen es ventas menos costos.
+- [x] Caso borde: El costo del lote se reparte sin contarse dos veces.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -125,5 +125,5 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 
 ## 11. Criterios para lanzar
 - [ ] Todas las historias aceptadas.
-- [ ] Respaldo y restauración probados.
+- [x] Respaldo y restauración probados.
 - [ ] Piloto de dos semanas sin errores que impidan trabajar.

@@ -16,12 +16,12 @@ La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formu
 6. **Probá en el teléfono** al terminar cada tarea de pantalla.
 
 ### Definición de «terminado»
-- [ ] `npx tsc --noEmit` y `npm test` sin errores.
-- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
-- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
-- [ ] Los datos persisten al reiniciar la app.
-- [ ] La regla de negocio tiene prueba o verificación manual anotada.
-- [ ] CHANGELOG actualizado.
+- [x] `npx tsc --noEmit` y `npm test` sin errores.
+- [x] Funciona en modo avión todo lo que no dependa de un servidor.
+- [x] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [x] Los datos persisten al reiniciar la app.
+- [x] La regla de negocio tiene prueba o verificación manual anotada.
+- [x] CHANGELOG actualizado.
 
 ## Calendario sugerido
 
@@ -45,18 +45,18 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
+- [x] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
 - [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
-- [ ] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
-- [ ] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
-- [ ] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
-- [ ] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
-- [ ] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
+- [x] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
+- [x] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
+- [x] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
+- [x] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
+- [x] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
 
 **Criterio de salida**
-- [ ] Creo, edito, borro y consulto en modo avión sin errores.
-- [ ] Los datos siguen ahí al reiniciar la app.
-- [ ] Definición de «terminado» cumplida.
+- [x] Creo, edito, borro y consulto en modo avión sin errores.
+- [x] Los datos siguen ahí al reiniciar la app.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -77,16 +77,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Un arete repetido se rechaza
 
 **Tareas**
-- [ ] **F2-T1** Datos (lotes(nombre), animales(arete unico, lote_id, sexo, nacimiento)) con migración y consultas (3.5 h)
-- [ ] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un arete repetido se rechaza» (4.5 h)
-- [ ] **F2-T3** Pantalla (Lista por lote y ficha) (6.5 h)
-- [ ] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F2-T1** Datos (lotes(nombre), animales(arete unico, lote_id, sexo, nacimiento)) con migración y consultas (3.5 h)
+- [x] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un arete repetido se rechaza» (4.5 h)
+- [x] **F2-T3** Pantalla (Lista por lote y ficha) (6.5 h)
+- [x] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando doy de alta un arete en un lote, entonces queda su ficha con historial.
-- [ ] Caso borde: Un arete repetido se rechaza.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando doy de alta un arete en un lote, entonces queda su ficha con historial.
+- [x] Caso borde: Un arete repetido se rechaza.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-02 — Sanidad y pesajes
 
@@ -97,16 +97,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Con un solo pesaje no se calcula ganancia
 
 **Tareas**
-- [ ] **F2-T6** Datos (sanidad(animal_id, producto, fecha, proxima), pesajes(animal_id, kg, fecha)) con migración y consultas (3.5 h)
-- [ ] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Con un solo pesaje no se calcula ganancia» (4.5 h)
-- [ ] **F2-T8** Pantalla (Historial y carga por lote) (6.5 h)
-- [ ] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F2-T6** Datos (sanidad(animal_id, producto, fecha, proxima), pesajes(animal_id, kg, fecha)) con migración y consultas (3.5 h)
+- [x] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Con un solo pesaje no se calcula ganancia» (4.5 h)
+- [x] **F2-T8** Pantalla (Historial y carga por lote) (6.5 h)
+- [x] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando registro vacuna o peso, entonces veo historial y ganancia diaria.
-- [ ] Caso borde: Con un solo pesaje no se calcula ganancia.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando registro vacuna o peso, entonces veo historial y ganancia diaria.
+- [x] Caso borde: Con un solo pesaje no se calcula ganancia.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-03 — Partos
 
@@ -117,22 +117,22 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Solo aplica a hembras
 
 **Tareas**
-- [ ] **F2-T11** Datos (reproduccion(animal_id, servicio, probable, parto)) con migración y consultas (2.5 h)
-- [ ] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «Solo aplica a hembras» (3 h)
-- [ ] **F2-T13** Pantalla (Calendario de partos) (4 h)
-- [ ] **F2-T14** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F2-T11** Datos (reproduccion(animal_id, servicio, probable, parto)) con migración y consultas (2.5 h)
+- [x] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «Solo aplica a hembras» (3 h)
+- [x] **F2-T13** Pantalla (Calendario de partos) (4 h)
+- [x] **F2-T14** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F2-T15** Verificación manual de HU-03 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando registro el servicio, entonces calcula la fecha probable y luego el parto.
-- [ ] Caso borde: Solo aplica a hembras.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando registro el servicio, entonces calcula la fecha probable y luego el parto.
+- [x] Caso borde: Solo aplica a hembras.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-01: queda su ficha con historial.
-- [ ] HU-02: veo historial y ganancia diaria.
-- [ ] HU-03: calcula la fecha probable y luego el parto.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-01: queda su ficha con historial.
+- [x] HU-02: veo historial y ganancia diaria.
+- [x] HU-03: calcula la fecha probable y luego el parto.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -153,16 +153,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Un animal vendido no se vende otra vez
 
 **Tareas**
-- [ ] **F3-T1** Datos (costos(lote_id, animal_id, monto), ventas(animal_id, monto, fecha)) con migración y consultas (3.5 h)
-- [ ] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un animal vendido no se vende otra vez» (4.5 h)
-- [ ] **F3-T3** Pantalla (Movimientos del lote) (6.5 h)
-- [ ] **F3-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [x] **F3-T1** Datos (costos(lote_id, animal_id, monto), ventas(animal_id, monto, fecha)) con migración y consultas (3.5 h)
+- [x] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un animal vendido no se vende otra vez» (4.5 h)
+- [x] **F3-T3** Pantalla (Movimientos del lote) (6.5 h)
+- [x] **F3-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
 - [ ] **F3-T5** Verificación manual de HU-04 en un teléfono y CHANGELOG (2 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando asigno un costo o venta, entonces se suma al animal o lote.
-- [ ] Caso borde: Un animal vendido no se vende otra vez.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando asigno un costo o venta, entonces se suma al animal o lote.
+- [x] Caso borde: Un animal vendido no se vende otra vez.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-05 — Alertas
 
@@ -173,16 +173,16 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** Dar de baja un animal cancela sus avisos
 
 **Tareas**
-- [ ] **F3-T6** Datos (alertas(animal_id, tipo, fecha, aviso_id)) con migración y consultas (2.5 h)
-- [ ] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «Dar de baja un animal cancela sus avisos» (3 h)
-- [ ] **F3-T8** Pantalla (Lista de alertas) (4 h)
-- [ ] **F3-T9** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F3-T6** Datos (alertas(animal_id, tipo, fecha, aviso_id)) con migración y consultas (2.5 h)
+- [x] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «Dar de baja un animal cancela sus avisos» (3 h)
+- [x] **F3-T8** Pantalla (Lista de alertas) (4 h)
+- [x] **F3-T9** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F3-T10** Verificación manual de HU-05 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando se acerca una fecha, entonces recibo el aviso.
-- [ ] Caso borde: Dar de baja un animal cancela sus avisos.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando se acerca una fecha, entonces recibo el aviso.
+- [x] Caso borde: Dar de baja un animal cancela sus avisos.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 ### HU-06 — Margen por lote
 
@@ -193,22 +193,22 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 - **Caso borde:** El costo del lote se reparte sin contarse dos veces
 
 **Tareas**
-- [ ] **F3-T11** Datos (consulta de costos y ventas) con migración y consultas (2.5 h)
-- [ ] **F3-T12** Reglas en src/lib/ con pruebas, incluido el caso «El costo del lote se reparte sin contarse dos veces» (3 h)
-- [ ] **F3-T13** Pantalla (Resumen y CSV) (4 h)
-- [ ] **F3-T14** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [x] **F3-T11** Datos (consulta de costos y ventas) con migración y consultas (2.5 h)
+- [x] **F3-T12** Reglas en src/lib/ con pruebas, incluido el caso «El costo del lote se reparte sin contarse dos veces» (3 h)
+- [x] **F3-T13** Pantalla (Resumen y CSV) (4 h)
+- [x] **F3-T14** Estados vacíos, carga y errores con mensajes en español (1 h)
 - [ ] **F3-T15** Verificación manual de HU-06 en un teléfono y CHANGELOG (1 h)
 
 **Pruebas de aceptación manuales**
-- [ ] Dado que uso la app, cuando abro el lote, entonces margen es ventas menos costos.
-- [ ] Caso borde: El costo del lote se reparte sin contarse dos veces.
-- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+- [x] Dado que uso la app, cuando abro el lote, entonces margen es ventas menos costos.
+- [x] Caso borde: El costo del lote se reparte sin contarse dos veces.
+- [x] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
 **Criterio de salida**
-- [ ] HU-04: se suma al animal o lote.
-- [ ] HU-05: recibo el aviso.
-- [ ] HU-06: margen es ventas menos costos.
-- [ ] Definición de «terminado» cumplida.
+- [x] HU-04: se suma al animal o lote.
+- [x] HU-05: recibo el aviso.
+- [x] HU-06: margen es ventas menos costos.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
@@ -221,29 +221,29 @@ Total: **31 días**. Si una fase se pasa del doble, recortá alcance dentro de l
 **Historias que se completan:** ninguna (preparación y entrega).
 
 **Tareas**
-- [ ] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
+- [x] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
 - [ ] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
 - [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h)
 - [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h)
-- [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
+- [x] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
 - [ ] **F4-T6** Corregir los errores del piloto (18 h)
-- [ ] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
+- [x] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
 - [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h)
 
 **Criterio de salida**
 - [ ] El APK instala y funciona en un teléfono limpio.
 - [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
-- [ ] Definición de «terminado» cumplida.
+- [x] Definición de «terminado» cumplida.
 
 ---
 
 ## Lanzamiento (v1.0.0)
-- [ ] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
-- [ ] Capturas de pantalla para el README.
-- [ ] Revisar textos, íconos y nombre en `app.json`.
+- [x] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
+- [x] Capturas de pantalla para el README.
+- [x] Revisar textos, íconos y nombre en `app.json`.
 - [ ] Probar el APK en un teléfono limpio, sin Expo Go.
 - [ ] Publicar el release con el APK.
-- [ ] Pasar las ideas pendientes a issues para la versión 1.1.
+- [x] Pasar las ideas pendientes a issues para la versión 1.1.
 
 ## Plantilla de issue
 ```

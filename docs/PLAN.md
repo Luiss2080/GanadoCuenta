@@ -13,17 +13,17 @@ Costo y ganancia por animal o lote, con alertas sanitarias y de partos.
 
 ## Fase 1. Completar la base
 - [ ] Probar la base en un teléfono
-- [ ] Editar y borrar registros
+- [x] Editar y borrar registros
 
 ## Fase 2. Núcleo de la propuesta
-- [ ] Ficha por animal y lote
-- [ ] Sanidad y pesajes
-- [ ] Partos
+- [x] Ficha por animal y lote
+- [x] Sanidad y pesajes
+- [x] Partos
 
 ## Fase 3. Diferenciador
-- [ ] Costos y ventas
-- [ ] Alertas
-- [ ] Margen por lote
+- [x] Costos y ventas
+- [x] Alertas
+- [x] Margen por lote
 
 ## Fase 4. Piloto y lanzamiento
 - [ ] Piloto con 1 a 3 clientes

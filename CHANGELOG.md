@@ -1,10 +1,10 @@
-# Changelog
+# Cambios
 
-Todos los cambios notables de este proyecto se documentan aquí. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado sigue [SemVer](https://semver.org/lang/es/).
-
-## [Sin publicar]
-
-### Agregado
-- Estructura inicial del repositorio: licencia MIT, guía de contribución, código de conducta, política de seguridad, soporte, plantillas de issues y pull requests, CI y Dependabot.
-- Proyecto Expo (TypeScript) con Expo Router, SQLite local con migraciones, tema, utilidades de formato y CSV, y pruebas.
-- Documentación: README, arquitectura y modelo de datos.
+## 0.1.0 — 24/12/2026
+- Rediseño completo con el estilo CrucePass (verde campo, modo oscuro, tablet).
+- Cuentas por rol (dueño, capataz, peón) con recuperación y límite de intentos.
+- Animales con caravana o marca, potreros, lotes, movimientos y conteos.
+- Sanidad y pesajes por lote, ganancia diaria, alertas de refuerzo.
+- Servicios, partos probables y alta de la cría.
+- Costos sin doble conteo, ventas por peso, margen por lote y CSV.
+- Inicio, estadísticas, historial, favoritos, notificaciones, ayuda, reclamos, preferencias y respaldo.
