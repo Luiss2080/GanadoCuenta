@@ -174,30 +174,25 @@ sanidad/tratamiento: maletín veterinario abierto con vendas y un frasco liso.
 
 ## 10. Lista de control (antes de cada commit)
 
-- [ ] Tamaño final exacto y peso menor a 500 KB.
-- [ ] Transparencia real (canal alfa) donde se pidió; sin fondo blanco ni cuadriculado; sin esquinas negras.
-- [ ] Sin texto, números, marcas ni rostros identificables.
-- [ ] Se lee bien sobre fondo claro y sobre el fondo oscuro de la app (#0B1406).
+- [x] Tamaño final exacto y peso menor a 500 KB.
+- [x] Transparencia real (canal alfa) donde se pidió; sin fondo blanco ni cuadriculado; sin esquinas negras.
+- [x] Sin texto, números, marcas ni rostros identificables.
+- [x] Se lee bien sobre fondo claro y sobre el fondo oscuro de la app (#0B1406).
 
-## 11. Inventario
+## 11. Estado del inventario
 
-| Archivo | Estado |
-|---|---|
-| marca/app-icon.png, adaptive-icon.png, splash.png, favicon.png | pendiente |
-| cabeceras/cabecera-login.png, pie-login.png, cabecera-inicio.png | pendiente |
-| ilustraciones/onboarding-1.png, onboarding-2.png, onboarding-3.png | pendiente |
-| vacios/* (14) | pendiente |
-| categorias/* (5) y sanidad/* (3) | pendiente |
+**Definitivas, dibujadas (25/12/2026).** Codex no tuvo disponible su herramienta de imágenes, así que las 32 imágenes
+de `assets/images/` se dibujaron como ilustraciones vectoriales SVG planas con volumen (degradados, sombras y brillos)
+en la paleta verde de la marca, sin texto ni marcas, con transparencia real donde corresponde, y se convirtieron a PNG
+en la misma ruta y medida. El favicon sale del ícono. Ninguna es de Codex; si más adelante se quiere la versión 3D
+semirrealista, basta con correr los prompts de este documento y reemplazar los PNG (las pantallas leen todo desde
+`src/ui/imagenes.ts`).
 
-## 10. Estado del inventario
-
-Codex alcanzó su límite de uso (se renueva el 26/12/2026), así que **todas las imágenes de `assets/images/` son provisionales**: ilustraciones planas generadas con Pillow con la misma paleta, rutas y medidas finales, sin texto ni marcas. Para reemplazarlas basta con correr el prompt de este documento: las pantallas leen todo desde `src/ui/imagenes.ts` y no hay que tocar código.
-
-| Grupo | Archivos | Estado |
+| Grupo | Archivos | Origen |
 | --- | --- | --- |
-| Marca | app-icon, adaptive-icon, splash, favicon | Provisional |
-| Cabeceras | cabecera-login, pie-login, cabecera-inicio | Provisional |
-| Bienvenida | onboarding-1 a 3 | Provisional |
-| Vacíos | 14 ilustraciones | Provisional |
-| Categorías | vaca, vaquillona, ternero, toro, novillo | Provisional |
-| Sanidad | vacuna, antiparasitario, tratamiento | Provisional |
+| Marca | app-icon, adaptive-icon, splash, favicon | Dibujada (SVG) |
+| Cabeceras | cabecera-login, pie-login, cabecera-inicio | Dibujada (SVG) |
+| Bienvenida | onboarding-1 a 3 | Dibujada (SVG) |
+| Vacíos | 14 ilustraciones | Dibujada (SVG) |
+| Categorías | vaca, vaquillona, ternero, toro, novillo | Dibujada (SVG) |
+| Sanidad | vacuna, antiparasitario, tratamiento | Dibujada (SVG) |
