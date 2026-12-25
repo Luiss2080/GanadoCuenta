@@ -29,7 +29,7 @@ export function TituloSeccion({ titulo, subtitulo, icono, accion, onAccion }: Pr
       </View>
       {accion && onAccion ? (
         <Pressable accessibilityRole="button" onPress={onAccion} hitSlop={8} className="py-[6px] px-[12px] rounded-pildora bg-marca-suave dark:bg-noche-suave border border-borde-marca dark:border-noche-borde">
-          <Text className="text-[13px] font-extrabold text-acento-oscuro">{accion}</Text>
+          <Text className="text-[13px] font-extrabold text-acento-oscuro dark:text-noche-aviso-texto">{accion}</Text>
         </Pressable>
       ) : null}
     </View>
