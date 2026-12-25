@@ -42,7 +42,11 @@ function Comparar() {
           <Aparece>
             <Hoja relleno={espacios.xl} style={{ gap: espacios.m }}>
               <TituloSeccion titulo="Margen de cada lote" subtitulo="En Bs; los negativos se muestran en cero" icono="bar-chart" />
-              <GraficoBarras datos={orden.map((l) => ({ clave: String(l.id), etiqueta: l.nombre.slice(0, 10), valor: Math.max(0, Math.round(l.m.margen)) }))} descripcion="Margen por lote en bolivianos" />
+              {orden.some((l) => l.m.margen > 0) ? (
+                <GraficoBarras datos={orden.map((l) => ({ clave: String(l.id), etiqueta: l.nombre, valor: Math.max(0, Math.round(l.m.margen)) }))} descripcion="Margen por lote en bolivianos" />
+              ) : (
+                <Aviso plano icono="trending-down-outline" titulo="Ningún lote deja ganancia todavía" mensaje="Cuando un lote venda más de lo que costó, aquí ves su barra. Abajo tienes el detalle de cada uno." />
+              )}
             </Hoja>
           </Aparece>
           <Aparece indice={1}>
