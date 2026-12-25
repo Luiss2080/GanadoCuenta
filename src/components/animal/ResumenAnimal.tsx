@@ -18,7 +18,7 @@ export function ResumenAnimal({ d }: { d: DatosFicha }) {
   const hoy = hoyISO();
   const g = gananciaDiaria(d.pesajes);
   const reciente = gananciaReciente(d.pesajes);
-  const barras = [...d.pesajes].reverse().slice(-6).map((p) => ({ clave: String(p.id), etiqueta: fechaCorta(p.fecha).slice(0, 6), valor: p.peso_kg }));
+  const barras = [...d.pesajes].reverse().slice(-6).map((p) => ({ clave: String(p.id), etiqueta: fechaCorta(p.fecha).slice(0, 5), valor: p.peso_kg }));
   return (
     <>
       <Hoja acento relleno={espacios.xl} style={{ gap: espacios.m }}>
