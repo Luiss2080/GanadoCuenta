@@ -1,4 +1,4 @@
-/** Enlaces de «Síguenos en redes». Completa las URL reales de VetCarnet; las vacías muestran «Próximamente». */
+/** Enlaces de «Síguenos en redes». Completa las URL reales de GanadoCuenta; las vacías muestran «Muy pronto». */
 export const REDES = [
   { id: 'whatsapp', icono: 'whatsapp', etiqueta: 'WhatsApp', url: '' },
   { id: 'facebook', icono: 'facebook-f', etiqueta: 'Facebook', url: '' },

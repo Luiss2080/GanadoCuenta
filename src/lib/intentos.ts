@@ -47,7 +47,7 @@ export function leerEstado(texto: string | null): EstadoIntentos {
   return SIN_FALLOS;
 }
 
-const clave = (usuario: string) => `vetcarnet_intentos_${usuario.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '_')}`;
+const clave = (usuario: string) => `ganadocuenta_intentos_${usuario.trim().toLowerCase().replace(/[^a-z0-9._-]/g, '_')}`;
 
 export async function intentosDe(usuario: string): Promise<EstadoIntentos> {
   return leerEstado(await leer(clave(usuario)).catch(() => null));
