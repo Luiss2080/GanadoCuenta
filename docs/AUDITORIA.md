@@ -55,3 +55,19 @@ Fecha: 24/12/2026. Verificación final: `npx tsc --noEmit` 0 errores, `npx expo 
 | BRIEF hojas inferiores, deslizar, deshacer, animaciones, tirar para recargar | Hecho | `HojaBase`, `Deslizable`, toasts con «Deshacer», `Aparece`/`Pulsa`/`Contador`, `RefreshControl` |
 | BRIEF responsive celular y tablet | Hecho | `Rejilla`, `FilaCampos`, `useDisposicion` |
 | Imágenes Codex | Provisional | `assets/images/*`, prompts en `docs/IMAGENES-CODEX.md` |
+
+## Revisión final BRIEF7
+
+Revisión en pantalla contra CrucePass (celular 412×915 y tablet 820×1180, claro y oscuro) con el dueño y el peón.
+
+| Hallazgo | Nivel | Arreglo |
+|---|---|---|
+| Inicio decía «Atrasadas 8 · 7 días 29» y Alertas mostraba 2 y 4: Inicio contaba cada animal | Alto | `contarAlertas` cuenta los grupos, igual que la lista |
+| El gráfico de márgenes salía todo en cero cuando ningún lote deja ganancia | Medio | Aviso claro en su lugar; el detalle sigue abajo |
+| Etiquetas de barras cortadas con punto («Vacas de.») | Bajo | Puntos suspensivos |
+| «Partos 30 días» se cortaba en la tarjeta de Inicio | Medio | «Por parir» |
+| Acciones de sección («Animales», «Ver todas») en marrón oscuro sobre fondo oscuro | Medio | `dark:text-noche-aviso-texto` |
+
+Acción real comprobada: pesaje de BO-1003 como peón (último peso 410 → 418 kg). Permisos: el peón que abre por URL
+márgenes, ventas, equipo o costos ve «Esta sección no es para tu rol». Sin errores de consola (los avisos de
+fuentes del primer arranque fueron por la compilación en frío del servidor).
