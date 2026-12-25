@@ -2,7 +2,7 @@
   <img src="docs/assets/logo.svg" width="96" alt="Logo de GanadoCuenta" />
   <h1>GanadoCuenta</h1>
   <p><b>Costo y ganancia por animal o lote, con alertas sanitarias y de partos.</b></p>
-  <img src="https://img.shields.io/badge/estado-en%20desarrollo-orange?style=for-the-badge" alt="Estado: en desarrollo" />
+  <img src="https://img.shields.io/badge/estado-0.1.0-65A30D?style=for-the-badge" alt="Estado: en desarrollo" />
   <img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo" alt="Expo" />
   <img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react" alt="React_Native" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript" />
@@ -28,64 +28,37 @@
 
 <table>
   <tr>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/inicio.png"><img src="docs/screenshots/inicio.png" width="100%" alt="Lista de registros de GanadoCuenta" /></a><br /><sub>Inicio</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/nuevo.png"><img src="docs/screenshots/nuevo.png" width="100%" alt="Formulario para registrar animal" /></a><br /><sub>Formulario</sub></td>
-    <td align="center" valign="top" width="33%"><a href="docs/screenshots/detalle.png"><img src="docs/screenshots/detalle.png" width="100%" alt="Detalle de un registro de GanadoCuenta" /></a><br /><sub>Detalle</sub></td>
+    <td align="center" width="25%"><img src="docs/capturas/celular/todo-login-light.png" width="100%" alt="Login" /><br /><sub>Login</sub></td>
+    <td align="center" width="25%"><img src="docs/capturas/celular/todo-inicio-light.png" width="100%" alt="Inicio" /><br /><sub>Inicio</sub></td>
+    <td align="center" width="25%"><img src="docs/capturas/celular/todo-ficha.png" width="100%" alt="Ficha del animal" /><br /><sub>Ficha</sub></td>
+    <td align="center" width="25%"><img src="docs/capturas/celular/todo-campo.png" width="100%" alt="Campo" /><br /><sub>Potreros</sub></td>
   </tr>
 </table>
 
-Capturas de la app ejecutada en su versión web, a tamaño de teléfono y con datos de ejemplo. En Android o iOS puede verse con pequeñas diferencias.
-
-Flujo principal:
+Capturas de la versión web a tamaño de celular (412×915); hay más en `docs/capturas/` (también tablet 820×1180 y modo oscuro). Las ilustraciones son provisionales hasta generar las definitivas con Codex.
 
 ```text
-Inicio (lista) → Registrar → Detalle → agregar datos y ver el resumen
+Inicio → Registrar (pesar, vacunar, parto, mover, contar, vender…) → ficha del animal → lote y margen
 ```
 
 ## ✨ Características
 
 | Característica | Detalle |
 |---|---|
-| Lista y alta, pantalla de detalle y formularios | Animales con pesajes, sanidad y último peso |
-| Sanidad y pesajes por animal | Programado |
-| Base de datos local SQLite y validaciones con pruebas | Programado |
+| Animales | Caravana o marca (no se repite), categoría calculada (ternero, vaquillona, vaca, torito, toro, novillo), ficha con historial |
+| Potreros y lotes | Carga en UA/ha, movimientos de potrero y de lote, conteo por categoría con diferencias |
+| Sanidad y pesajes | Uno o todo el lote en la manga, ganancia diaria, alerta del refuerzo |
+| Partos | Servicio solo en hembras, parto probable a 283 días, calendario, alta de la cría, vacía o aborto |
+| Dinero (dueño) | Costos en el lote o en el animal sin contarse dos veces, ventas repartidas por peso, margen por lote y CSV |
+| Alertas | Refuerzos, partos y recordatorios, con aviso local; una baja cancela sus alertas |
+| Equipo | Dueño, capataz y peón con permisos distintos |
+| Todo lo demás | Inicio con existencias, estadísticas, historial con filtros, favoritos, ayuda y reclamos, preferencias (tema, texto), respaldo y restauración, sin señal |
 
 ### 📝 Cómo se usa
 
-1. En **Inicio**, toca **Registrar animal** y completa el formulario.
-2. Toca un registro de la lista para volver a abrirlo; al guardar uno nuevo se abre solo.
-3. En el detalle se ve **último peso (kg)** y se agregan: pesajes, sanidad.
-
-### Datos que registra
-
-**Animal**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Arete | Texto | Sí |
-| Sexo (M o H) | Texto | Sí |
-| Raza | Texto | No |
-
-**Pesajes**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Fecha (AAAA-MM-DD) | Fecha | Usa la de hoy si se deja vacío |
-| Peso (kg) | Número mayor que cero | Sí |
-
-**Sanidad**
-
-| Campo | Tipo | Obligatorio |
-|---|---|---|
-| Tipo (vacuna, desparasitación) | Texto | Sí |
-| Producto | Texto | No |
-| Próxima fecha (AAAA-MM-DD) | Fecha | No |
-
-### Reglas que aplica la app
-
-- El «último peso» sale del pesaje con la fecha más reciente.
-- Cada registro de sanidad puede guardar la próxima fecha, pero la app todavía no avisa.
-- Los datos se guardan solo en el dispositivo: no hay cuentas, servidor ni copia de seguridad.
+1. Entra con una cuenta de [CREDENCIALES.md](docs/CREDENCIALES.md) (en desarrollo, la fila «Acceso rápido de prueba» rellena los datos).
+2. Toca **Registrar** en el centro de la barra para pesar, vacunar, registrar un parto, mover, contar o vender.
+3. En **Campo** ves los potreros con su carga y los lotes con su margen.
 
 ## 🏗️ Arquitectura
 
@@ -121,52 +94,37 @@ GanadoCuenta/
 | Requisito | Versión |
 |---|---|
 | Node.js | 20 o superior |
-| Teléfono o emulador | Expo Go, o un emulador de Android o iOS |
+| Teléfono o emulador | Expo Go, o la versión web |
 
-1. Clona el repositorio e instala las dependencias.
-   ```bash
-   git clone https://github.com/Luiss2080/GanadoCuenta.git
-   cd GanadoCuenta
-   npm install
-   ```
-2. Levanta la app.
-   ```bash
-   npx expo start
-   ```
-3. Escanea el código QR con Expo Go, o abre un emulador desde la misma terminal.
+```bash
+git clone https://github.com/Luiss2080/GanadoCuenta.git
+cd GanadoCuenta
+npm install
+npm run web        # http://localhost:8095
+npx expo start     # Expo Go en el teléfono
+```
 
 ## 🧪 Pruebas
 
 ```bash
-npm test
+npm test           # reglas RP-01 a RP-06, categorías, fechas, cuentas, tema
 npx tsc --noEmit
+npx expo lint
 ```
 
 ## 🔒 Seguridad
 
-- Los datos se guardan solo en el dispositivo, en una base SQLite local. No hay servidor, cuentas ni sincronización.
-- La app no pide contraseña: quien tenga el teléfono desbloqueado puede ver los registros.
-- No hay copia de seguridad: si se borra la app o se pierde el teléfono, se pierden los datos.
+- Los datos viven solo en el teléfono (SQLite local, una base por estancia). No hay servidor.
+- Las contraseñas se guardan con SHA-256 y sal; hay código de recuperación y límite de intentos.
+- Respaldo y restauración desde **Ajustes › Respaldo**.
 - Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).
 
 ## 🚧 Lo que todavía no existe
 
-- Editar y borrar registros.
-- Manejo por lote (la ficha por animal ya existe).
-- Partos.
-- Costos y ventas.
-- Alertas.
-- Margen por lote.
-- Prueba en un teléfono real: hasta ahora se ejecutó en la versión web.
+- Ilustraciones definitivas (las actuales son provisionales).
+- Prueba en un teléfono Android real, APK y piloto con clientes.
 
-### 🗺️ Roadmap
-
-1. Completar la base (4 días)
-2. Núcleo de la propuesta (8 días)
-3. Diferenciador (7 días)
-4. Piloto y lanzamiento (12 días)
-
-📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md)
+📋 [Propuesta](docs/PROPUESTA.md) · [Especificación](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado](docs/ESTADO.md) · [Auditoría](docs/AUDITORIA.md)
 
 ## 🤝 Contribuir
 
