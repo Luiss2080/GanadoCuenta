@@ -9,7 +9,7 @@ import { Text } from './Texto';
 export type DatosToast = { id: number; mensaje: string; tipo?: 'exito' | 'info' | 'error'; accion?: string; onAccion?: () => void };
 
 const ICONO = { exito: 'checkmark-circle', info: 'information-circle', error: 'alert-circle' } as const;
-const COLOR = { exito: '#34D399', info: '#67E8F9', error: '#FCA5A5' } as const;
+const COLOR = { exito: '#34D399', info: '#BEF264', error: '#FCA5A5' } as const;
 
 /** Aviso breve abajo que entra con resorte, se va solo a los 4 s y puede traer «Deshacer». */
 export function Toast({ datos, onCerrar }: { datos: DatosToast | null; onCerrar: () => void }) {
@@ -56,7 +56,7 @@ export function Toast({ datos, onCerrar }: { datos: DatosToast | null; onCerrar:
               onCerrar();
             }}
           >
-            <Text className="text-[#67E8F9] font-black text-[14.5px]">{visible.accion}</Text>
+            <Text className="text-[#BEF264] font-black text-[14.5px]">{visible.accion}</Text>
           </Pressable>
         ) : null}
       </Animated.View>

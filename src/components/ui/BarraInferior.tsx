@@ -19,7 +19,7 @@ function IconoPestana({ nombre, activa }: { nombre: keyof typeof Ionicons.glyphM
   }, [activa, reducir, v]);
   return (
     <Animated.View style={{ transform: [{ scale: v.interpolate({ inputRange: [0, 1], outputRange: [1, 1.15] }) }, { translateY: v.interpolate({ inputRange: [0, 1], outputRange: [0, -2] }) }] }}>
-      <Ionicons name={nombre} size={24} color={activa ? '#67E8F9' : colores.blanco} />
+      <Ionicons name={nombre} size={24} color={activa ? '#BEF264' : colores.blanco} />
     </Animated.View>
   );
 }
@@ -73,7 +73,7 @@ export function BarraInferior({ state, navigateToTab, pestanas, central, onCentr
               className="flex-1 items-center justify-end gap-[2px]"
             >
               <IconoPestana nombre={activa ? p.iconoActivo : p.icono} activa={activa} />
-              <Text className={`text-[11.5px] font-bold ${activa ? 'text-[#67E8F9]' : 'text-white'}`} numberOfLines={1}>
+              <Text className={`text-[11.5px] font-bold ${activa ? 'text-[#BEF264]' : 'text-white'}`} numberOfLines={1}>
                 {p.titulo}
               </Text>
             </Pressable>

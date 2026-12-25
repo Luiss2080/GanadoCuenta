@@ -31,8 +31,8 @@ export interface Preferencias {
   bienvenidaVista: boolean;
 }
 
-const CLAVE = 'vetcarnet_preferencias';
-export const PREFERENCIAS_BASE: Preferencias = { avisosApp: true, reducirAnimaciones: false, diasRecordatorio: 7, texto: 'normal', tema: 'claro', bienvenidaVista: false };
+const CLAVE = 'ganadocuenta_preferencias';
+export const PREFERENCIAS_BASE: Preferencias = { avisosApp: true, reducirAnimaciones: false, diasRecordatorio: 7, texto: 'normal', tema: 'sistema', bienvenidaVista: false };
 
 let actuales: Preferencias = PREFERENCIAS_BASE;
 let cargadas = false;

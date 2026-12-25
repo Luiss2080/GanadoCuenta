@@ -9,7 +9,7 @@ const TONOS: Record<TonoChip, { fondo: string; borde: string; texto: string }> =
   aviso: { fondo: '#FEF3C7', borde: '#FDE68A', texto: '#92400E' },
   peligro: { fondo: '#FEE2E2', borde: '#FECACA', texto: '#B91C1C' },
   exito: { fondo: '#D1FAE5', borde: '#A7F3D0', texto: '#047857' },
-  info: { fondo: '#CFFAFE', borde: '#A5F3FC', texto: '#155E75' },
+  info: { fondo: '#ECFCCB', borde: '#D9F99D', texto: '#3F6212' },
   neutro: { fondo: '#F1F5F9', borde: '#E2E8F0', texto: '#334155' },
 };
 
@@ -18,7 +18,7 @@ const TONOS_OSCUROS: Record<TonoChip, { fondo: string; borde: string; texto: str
   aviso: { fondo: '#3A2E10', borde: '#6B5417', texto: '#FCD34D' },
   peligro: { fondo: '#3B1A1E', borde: '#6B2A30', texto: '#FCA5A5' },
   exito: { fondo: '#123A30', borde: '#1F5C4B', texto: '#6EE7B7' },
-  info: { fondo: '#163642', borde: '#24576A', texto: '#67E8F9' },
+  info: { fondo: '#243D15', borde: '#33561D', texto: '#BEF264' },
   neutro: { fondo: '#1E2F38', borde: '#2E4450', texto: '#CBD5E1' },
 };
 
