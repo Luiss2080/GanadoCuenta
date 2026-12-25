@@ -51,9 +51,11 @@ export async function listarAlertas(db: SQLiteDatabase, hasta: string, estado: A
   return [...grupos.values()];
 }
 
+/** Cuenta los grupos de alertas (igual que `listarAlertas`), no cada animal, para que Inicio y Alertas coincidan. */
 export async function contarAlertas(db: SQLiteDatabase, hoy: string, dias = 7): Promise<{ vencidas: number; proximas: number }> {
   const f = await db.getFirstAsync<{ vencidas: number; proximas: number }>(
-    `SELECT COALESCE(SUM(al.fecha < ?), 0) AS vencidas, COALESCE(SUM(al.fecha >= ? AND al.fecha <= ?), 0) AS proximas
+    `SELECT COUNT(DISTINCT CASE WHEN al.fecha < ? THEN al.tipo || '|' || al.fecha || '|' || al.titulo END) AS vencidas,
+            COUNT(DISTINCT CASE WHEN al.fecha >= ? AND al.fecha <= ? THEN al.tipo || '|' || al.fecha || '|' || al.titulo END) AS proximas
      FROM alertas al LEFT JOIN animales a ON a.id = al.animal_id WHERE al.estado = 'pendiente' AND (a.id IS NULL OR a.estado = 'activo')`,
     hoy, hoy, sumarDias(hoy, dias),
   );
