@@ -101,7 +101,7 @@ export default function Inicio() {
               <View className="flex-row gap-[8px] flex-wrap">
                 <Pastilla icono="alert-circle" color={colores.peligro} etiqueta="Atrasadas" valor={datos.cuenta.vencidas} onPress={() => router.push('/alertas')} />
                 <Pastilla icono="time" color={colores.aviso} etiqueta="7 días" valor={datos.cuenta.proximas} onPress={() => router.push('/alertas')} />
-                <Pastilla icono="heart" color={colores.acento} etiqueta="Partos 30 días" valor={datos.partos.length} onPress={() => router.push('/partos')} />
+                <Pastilla icono="heart" color={colores.acento} etiqueta="Por parir" valor={datos.partos.length} onPress={() => router.push('/partos')} />
               </View>
             </Hoja>
           </Aparece>
