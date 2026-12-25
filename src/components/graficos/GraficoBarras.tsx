@@ -49,7 +49,7 @@ export function GraficoBarras({ datos, alto = 180, color = [colores.primario, co
                   {String(d.valor)}
                 </SvgText>
                 <SvgText x={x + anchoBarra / 2} y={alto - 6} fontSize={11.5} fill={tema.gris} textAnchor="middle">
-                  {d.etiqueta.length > 9 ? `${d.etiqueta.slice(0, 8)}.` : d.etiqueta}
+                  {d.etiqueta.length > 9 ? `${d.etiqueta.slice(0, 8).trimEnd()}…` : d.etiqueta}
                 </SvgText>
               </G>
             );
