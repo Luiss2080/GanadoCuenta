@@ -22,20 +22,31 @@
 
 **GanadoCuenta** es una app móvil para Android e iOS que funciona sin conexión: los datos quedan en el teléfono.
 
-**Para:** Ganaderos · **Estado:** en desarrollo (base programada y ejecutada en versión web, sin probar en teléfono)
+**Para:** Ganaderos · **Estado:** en desarrollo (base programada y ejecutada en versión web, sin probar en teléfono). Hecha con Expo 58, React Native 0.88 y TypeScript; la base SQLite vive en el dispositivo y **no hay servidor**.
 
 ## 🎬 Vista rápida
 
-<table>
-  <tr>
-    <td align="center" width="25%"><img src="docs/capturas/celular/todo-login-light.png" width="100%" alt="Login" /><br /><sub>Login</sub></td>
-    <td align="center" width="25%"><img src="docs/capturas/celular/todo-inicio-light.png" width="100%" alt="Inicio" /><br /><sub>Inicio</sub></td>
-    <td align="center" width="25%"><img src="docs/capturas/celular/todo-ficha.png" width="100%" alt="Ficha del animal" /><br /><sub>Ficha</sub></td>
-    <td align="center" width="25%"><img src="docs/capturas/celular/todo-campo.png" width="100%" alt="Campo" /><br /><sub>Potreros</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/capturas/tablet/tablet-inicio-light.png" width="85%" alt="Inicio de GanadoCuenta en pantalla ancha: saludo al dueño, 26 animales en el campo, alertas atrasadas y por parir, accesos a pesar, vacunar, partos, mover, contar y lotes, y existencias por categoría" />
+</p>
 
-Capturas de la versión web a tamaño de celular (412×915); hay más en `docs/capturas/` (también tablet 820×1180 y modo oscuro). Las ilustraciones son provisionales hasta generar las definitivas con Codex.
+<sub>Capturas reales de la versión web de Expo (`npm run web`) con la estancia de demostración, Chromium headless: vista ancha a 820×1180 y vista de celular a 390×844 (escala 2). La app es para teléfono; la versión web solo sirve para verla y probarla.</sub>
+
+| Inicio de sesión | Animales |
+|---|---|
+| <img src="docs/capturas/tablet/tablet-login-light.png" alt="Inicio de sesión con usuario, contraseña, acceso rápido de prueba por rol y el dibujo de un potrero con vacas" /> | <img src="docs/capturas/tablet/tablet-animales.png" alt="Listado de 26 animales en el campo con buscador, filtros por estado y por categoría, y caravana, raza, potrero y último peso de cada uno" /> |
+| **Ficha del animal** | **Campo: potreros y lotes** |
+| <img src="docs/capturas/tablet/tablet-ficha.png" alt="Ficha de la vaca BO-1001 con edad, potrero, lote, último peso 446 kg, ganancia diaria y gráfico de pesajes" /> | <img src="docs/capturas/tablet/tablet-campo.png" alt="Campo con cuatro potreros y su carga en UA por hectárea, y tres lotes con sus animales" /> |
+| **Partos** | **Estadísticas** |
+| <img src="docs/capturas/tablet/tablet-partos.png" alt="Calendario de partos por mes con atrasados y fecha probable a 283 días del servicio" /> | <img src="docs/capturas/tablet/tablet-estadisticas.png" alt="Estadísticas del rodeo con existencias por categoría, preñez y engorde, nacimientos y muertes, y ventas por mes" /> |
+
+**Versión móvil (390×844)**
+
+| Inicio | Ficha del animal | Alertas |
+|---|---|---|
+| <img src="docs/capturas/celular/movil-inicio.png" width="260" alt="Inicio en celular con 26 animales en el campo, alertas y los accesos rápidos para pesar, vacunar, partos, mover, contar y lotes" /> | <img src="docs/capturas/celular/movil-ficha.png" width="260" alt="Ficha en celular de la vaca BO-1001 con sus datos, último peso y botones Pesar y Servicio" /> | <img src="docs/capturas/celular/movil-alertas.png" width="260" alt="Alertas en celular: atrasadas, de esta semana y más adelante, con partos, vacunas y recordatorios" /> |
+
+<sub>Hay más capturas (modo oscuro y otras pantallas) en <code>docs/capturas/</code>. Las cuentas de demostración están en <a href="docs/CREDENCIALES.md">CREDENCIALES.md</a>.</sub>
 
 ```text
 Inicio → Registrar (pesar, vacunar, parto, mover, contar, vender…) → ficha del animal → lote y margen
@@ -81,9 +92,10 @@ flowchart LR
 
 ```text
 GanadoCuenta/
-├── app/        # Pantallas y rutas
-├── src/        # Base de datos, componentes y lógica
-├── docs/       # Propuesta, planes y estado
+├── app/        # Pantallas y rutas (Expo Router): login, recuperar, registro y (app)/ con pestañas
+├── src/        # db/ (SQLite), lib/ (reglas y pruebas), components/, ui/, hooks/, config/
+├── android/    # Proyecto nativo de Android
+├── docs/       # Propuesta, planes, estado, credenciales de prueba y capturas
 └── .github/    # CI y plantillas
 ```
 
@@ -104,13 +116,17 @@ npm run web        # http://localhost:8095
 npx expo start     # Expo Go en el teléfono
 ```
 
+No necesita `.env` ni claves (`.env.example` solo lo aclara). En desarrollo el login muestra el acceso rápido por rol; en una exportación web se activa con `EXPO_PUBLIC_DEMO=1`. Hay además `npm run build:apk` (EAS, build local de Android).
+
 ## 🧪 Pruebas
 
 ```bash
 npm test           # reglas RP-01 a RP-06, categorías, fechas, cuentas, tema
-npx tsc --noEmit
-npx expo lint
+npm run typecheck
+npm run lint
 ```
+
+Verificado el 01/01/2027: `npm test` → **48 pruebas en 9 archivos, todas pasan** (Jest con `jest-expo`); `tsc --noEmit` y `expo lint` terminan sin errores. No hay pruebas de las pantallas ni en teléfono real.
 
 ## 🔒 Seguridad
 
@@ -121,8 +137,9 @@ npx expo lint
 
 ## 🚧 Lo que todavía no existe
 
-- Ilustraciones definitivas (las actuales son provisionales).
-- Prueba en un teléfono Android real, APK y piloto con clientes.
+- Prueba en un teléfono Android real, APK publicado y piloto con clientes: solo se ejecutó la versión web.
+- Sincronización entre teléfonos o copia en la nube: los datos son locales; el respaldo es un archivo que se guarda a mano.
+- Pruebas de pantallas (solo hay de reglas y lógica).
 
 📋 [Propuesta](docs/PROPUESTA.md) · [Especificación](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado](docs/ESTADO.md) · [Auditoría](docs/AUDITORIA.md)
 
